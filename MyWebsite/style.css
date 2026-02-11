@@ -1,0 +1,337 @@
+:root {
+    --primary-color: #d4af37;
+    /* Metallic Gold */
+    --bg-gradient-start: #0f0c29;
+    --bg-gradient-mid: #302b63;
+    --bg-gradient-end: #24243e;
+    --text-color: #ffffff;
+    --book-color: #1a1a1a;
+    --book-width: 280px;
+    --book-height: 400px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(to bottom, var(--bg-gradient-start), var(--bg-gradient-mid), var(--bg-gradient-end));
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Background Stars Effect */
+.stars,
+.twinkling {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.stars {
+    background: #000 url('http://www.script-tutorials.com/demos/360/images/stars.png') repeat top center;
+    z-index: -2;
+}
+
+.twinkling {
+    background: transparent url('http://www.script-tutorials.com/demos/360/images/twinkling.png') repeat top center;
+    z-index: -1;
+    animation: move-twink-back 200s linear infinite;
+    opacity: 0.6;
+}
+
+@keyframes move-twink-back {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: -10000px 5000px;
+    }
+}
+
+.container {
+    text-align: center;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: var(--primary-color);
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+    margin-bottom: 0.5rem;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    opacity: 0.8;
+    font-weight: 300;
+}
+
+/* Book Container */
+.book-container {
+    perspective: 1000px;
+    width: var(--book-width);
+    height: var(--book-height);
+    position: relative;
+    cursor: pointer;
+}
+
+.book {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    transform-style: preserve-3d;
+    transition: transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+    animation: breathe 4s ease-in-out infinite;
+}
+
+.book.open {
+    transform: rotateY(-180deg);
+    animation: none;
+}
+
+.cover {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1e1e1e 0%, #0d0d0d 100%);
+    border-radius: 5px 15px 15px 5px;
+    box-shadow:
+        inset 4px 0 10px rgba(0, 0, 0, 0.5),
+        10px 10px 30px rgba(0, 0, 0, 0.6);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid #333;
+    backface-visibility: hidden;
+    /* Hide back of cover */
+    z-index: 2;
+}
+
+/* Gold Ornament CSS */
+.cover::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+    border: 1px solid var(--primary-color);
+    opacity: 0.5;
+    border-radius: 2px 10px 10px 2px;
+}
+
+.book-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    line-height: 1.4;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.ornament {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-top: 20px;
+}
+
+/* The Answer Display (The "Back" or "Inside" that reveals) */
+.answer-display {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, #0f0c29, #302b63, #24243e);
+    overflow: hidden;
+    color: #fff;
+    border-radius: 5px 15px 15px 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    box-shadow:
+        inset 0 0 30px rgba(0, 0, 0, 0.1),
+        10px 10px 30px rgba(0, 0, 0, 0.5);
+    transform: rotateY(0deg);
+    /* Initially matching, but behind if z-index worked differently. Here we manipulate visibility via opacity/classes */
+    opacity: 0;
+    transition: opacity 0.5s ease-in, transform 0.1s;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.answer-display::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #000 url('http://www.script-tutorials.com/demos/360/images/stars.png') repeat top center;
+    opacity: 0.8;
+    z-index: -2;
+}
+
+.answer-display::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: transparent url('http://www.script-tutorials.com/demos/360/images/twinkling.png') repeat top center;
+    z-index: -1;
+    animation: move-twink-back 200s linear infinite;
+    opacity: 0.4;
+}
+
+/* When book is "open", hide cover and show answer? 
+   Actually, a flip effect is better. 
+   Let's adjust:
+   .book moves. .answer-display should be the "inside".
+*/
+
+/* Revised 3D Flip Structure */
+/* .book contains the front (.cover) and back (we need a back face for the cover if we flip it fully open, but simplest is to hide cover and show answer)
+   Let's do a simple fade/scale reveal for the answer rather than a complex 3D book opening to ensure compatibility and smoothness.
+*/
+.book-container {
+    /* Resetting perspective for a different approach if needed */
+}
+
+/* Modifying the interaction: Click -> Book shakes/glows -> Fades out -> Answer Fades in */
+
+.book.shaking {
+    animation: shake 0.5s cubic-bezier(.36, .07, .19, .97) both infinite;
+}
+
+.answer-display.visible {
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 10;
+    animation: fadeIn 1s ease-out;
+}
+
+.book.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.9);
+}
+
+.answer-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: center;
+    color: #fff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+    margin-bottom: 2rem;
+    opacity: 0;
+    /* Animate in */
+}
+
+.answer-display.visible .answer-text {
+    animation: textReveal 1.5s ease-out 0.5s forwards;
+}
+
+
+
+/* Animations */
+@keyframes breathe {
+
+    0%,
+    100% {
+        transform: scale(1) translateY(0);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    50% {
+        transform: scale(1.02) translateY(-5px);
+        box-shadow: 0 15px 40px rgba(212, 175, 55, 0.2);
+    }
+}
+
+@keyframes shake {
+
+    10%,
+    90% {
+        transform: translate3d(-1px, 0, 0);
+    }
+
+    20%,
+    80% {
+        transform: translate3d(2px, 0, 0);
+    }
+
+    30%,
+    50%,
+    70% {
+        transform: translate3d(-4px, 0, 0);
+    }
+
+    40%,
+    60% {
+        transform: translate3d(4px, 0, 0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes textReveal {
+    from {
+        opacity: 0;
+        filter: blur(10px);
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: scale(1);
+    }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 600px) {
+    :root {
+        --book-width: 80vw;
+        --book-height: 120vw;
+    }
+
+    header h1 {
+        font-size: 2.5rem;
+    }
+}
